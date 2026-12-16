@@ -90,8 +90,13 @@ header.home .meta{margin:2px 0 0}
 .results a b{display:block;color:var(--teal);font-size:14.5px;margin-bottom:2px}
 .results a span{font-size:14px;color:var(--muted)}
 .results .none{color:var(--muted);padding:6px 2px}
-.figpanel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 14px}
-.figpanel p{margin:0 0 8px}
+.figpanel{border-top:1px solid var(--line);margin:28px 0 6px;padding:10px 2px 0;font-size:.88em;color:var(--muted)}
+.figpanel summary{cursor:pointer;padding:4px 0}
+.figpanel[open] summary{margin-bottom:8px}
+.figpanel p{margin:8px 0}
+.figpanel .btn{font-size:1rem}
+.fignotice{background:var(--orange-bg);border:1px solid var(--orange);border-radius:12px;padding:10px 14px;margin:8px 0 14px}
+.fignotice a{color:var(--orange);font-weight:600}
 .btn{display:inline-block;background:var(--teal);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
 .help{margin-top:8px}
 .help summary{cursor:pointer;color:var(--teal);font-weight:600}

@@ -89,7 +89,16 @@
 
   async function initIndex(db) {
     var cnt = document.getElementById('figcount'), msg = document.getElementById('figmsg');
-    async function refresh() { cnt.textContent = 'Figures installées sur ce téléphone : ' + (await countFigs(db)); }
+    var panel = document.getElementById('figpanel'), notice = document.getElementById('fignotice');
+    var total = parseInt((panel && panel.getAttribute('data-total')) || '0', 10);
+    async function refresh() {
+      var n = await countFigs(db), complete = total > 0 && n >= total;
+      cnt.textContent = complete ? 'Figures du livre : ' + n + ' installées' : 'Figures du livre : ' + n + ' / ' + total + ' installées';
+      if (notice) notice.hidden = complete;
+      if (panel) { panel.classList.toggle('complete', complete); if (!complete && n === 0) panel.open = true; }
+    }
+    var go = document.getElementById('figgo');
+    if (go) go.addEventListener('click', function () { if (panel) panel.open = true; });
     refresh();
     document.getElementById('figfile').addEventListener('change', async function (ev) {
       var files = Array.prototype.slice.call(ev.target.files || []), total = 0;

@@ -1,5 +1,5 @@
 /* Service worker : appli disponible hors ligne. Version régénérée à chaque mise à jour. */
-const VERSION = 'fiches-orl-1d494a1a61';
+const VERSION = 'fiches-orl-67faea468f';
 const FILES = [
  "./",
  "assets/app.js",
